@@ -71,6 +71,14 @@
     }
   }
 
+  // The Google tag with url_passthrough appends _gl to form actions of visitors without marketing consent.
+  function getFormActionPath(action) {
+    if (typeof action !== 'string') {
+      return action;
+    }
+    return action.split(/[?#]/)[0];
+  }
+
   /**
    * Create name for custom event depending on form action
    *
@@ -78,7 +86,7 @@
    * action = action attribute of submitted form
    */
   function createEventNameFromFormAction(action) {
-    var actionName = action.replace(shoptet.config.cartActionUrl, '');
+    var actionName = getFormActionPath(action).replace(shoptet.config.cartActionUrl, '');
     actionName = actionName.replace(/\//gi, '');
     actionName = 'ShoptetCart' + actionName.charAt(0).toUpperCase() + actionName.slice(1);
     return actionName;

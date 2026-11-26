@@ -28,6 +28,7 @@ window.getShoptetProductsList = () => {
 
 (function (shoptet) {
   function getFormAction(formAction) {
+    formAction = shoptet.common.getFormActionPath(formAction);
     if (formAction === shoptet.config.addToCartUrl) {
       return shoptet.config.addToCartUrl;
     } else if (formAction === shoptet.config.removeFromCartUrl) {

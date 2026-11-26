@@ -288,7 +288,7 @@
         // the information about the added product.
         // Otherwise, the new view will be created, and the information
         // about the added product will be lost.
-        if (action === shoptet.config.addToCartUrl) {
+        if (shoptet.common.getFormActionPath(action) === shoptet.config.addToCartUrl) {
           if (shoptet.config.expressCheckoutAddToCart) {
             // add-to-cart can answer success without adding anything, and EC cannot run on an empty cart
             if (response.getFromPayload('count') > 0) {

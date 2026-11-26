@@ -328,6 +328,7 @@
       'createDocumentFromString',
       'serializeData',
       'serializeForm',
+      'getFormActionPath',
       'createEventNameFromFormAction',
       'fitsToParentWidth',
       'addClassToElements',
