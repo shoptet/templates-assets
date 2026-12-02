@@ -995,7 +995,7 @@ const isHTMLInputElement = item => item instanceof HTMLInputElement;
   }
 
   /**
-   * @param {{pickupPointWidget: {id: number, name: string}, selectedShippingMethodId: number}} data
+   * @param {{pickupPointWidget: {id: number, name: string, displayName?: string}, selectedShippingMethodId: number}} data
    */
   function setPickupPoint(data) {
     const newLink = document.createElement('a');
@@ -1006,8 +1006,10 @@ const isHTMLInputElement = item => item instanceof HTMLInputElement;
     const shippingElement =
       document.getElementById('shipping-' + data.selectedShippingMethodId) ??
       document.querySelector('.radio-wrapper[data-id="shipping-' + data.selectedShippingMethodId + '"]');
-    shippingElement.querySelector('.new-widget-choose').innerHTML =
-      data.pickupPointWidget.name + ' ' + newLink.outerHTML;
+    const label = data.pickupPointWidget.displayName ?? data.pickupPointWidget.name;
+    const chooseElement = shippingElement.querySelector('.new-widget-choose');
+    chooseElement.textContent = label + ' ';
+    chooseElement.append(newLink);
     shippingElement.querySelector('input[name*=shippingMethodBranch]').value = data.pickupPointWidget.id;
     shippingElement.dispatchEvent(new Event('mousedown'));
   }
