@@ -247,7 +247,6 @@
       'chooseABranchModal',
       'modalMagic',
       'initBranchSelect',
-      'twisto',
       'postDeliveryPoints',
       'setPickupPoint',
     ],
