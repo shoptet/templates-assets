@@ -902,7 +902,7 @@ const isHTMLInputElement = item => item instanceof HTMLInputElement;
       shippingInfo.classList.remove('chosen');
       shoptet.checkoutShared.externalShippingDetails[e.detail.code].label.selected = null;
       labelInput.setAttribute('value', shoptet.checkoutShared.externalShippingDetails[e.detail.code].label.init);
-      shippingLabel.innerHTML = shoptet.checkoutShared.externalShippingDetails[e.detail.code].label.init;
+      shippingLabel.textContent = shoptet.checkoutShared.externalShippingDetails[e.detail.code].label.init;
     } else {
       shippingInfo.classList.add('chosen');
       if (e.detail.expires) {
@@ -915,7 +915,7 @@ const isHTMLInputElement = item => item instanceof HTMLInputElement;
       labelInput.setAttribute('value', e.detail.label.selected);
       shoptet.checkoutShared.externalShippingDetails[e.detail.code].verificationCode = e.detail.verificationCode;
       verificationCodeInput.setAttribute('value', e.detail.verificationCode);
-      shippingLabel.innerHTML = e.detail.label.selected;
+      shippingLabel.textContent = e.detail.label.selected;
     }
   }
 
